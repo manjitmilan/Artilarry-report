@@ -1,0 +1,5 @@
+{
+  "name": "Artillery Report Viewer",
+  "description": "A dashboard to visualize and analyze Artillery performance test JSON reports.",
+  "requestFramePermissions": []
+}
