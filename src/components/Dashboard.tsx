@@ -10,7 +10,6 @@ import { ArtilleryReport } from '../types';
 import { cn } from '../lib/utils';
 import { LatencyOverTimeChart } from './LatencyOverTimeChart';
 import { StatusCodePieChart } from './StatusCodePieChart';
-import { SmartAnalysis } from './SmartAnalysis';
 
 interface DashboardProps {
   report: ArtilleryReport;
@@ -55,10 +54,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ report, onBack }) => {
         .reduce((sum, [_, val]) => sum + val, 0);
       
       // Handle period which can be string or number
-      const period = Number(item.period);
-      const startTime = Number(report.intermediate[0].period);
+      const period = typeof item.period === 'string' ? parseInt(item.period) : item.period;
+      const startTime = typeof report.intermediate[0].period === 'string' 
+        ? parseInt(report.intermediate[0].period) 
+        : report.intermediate[0].period;
       
-      const relativeTime = (period && startTime) ? (period - startTime) / 1000 : index * 10;
+      const relativeTime = period ? (period - startTime) / 1000 : index * 10;
       
       // Format timestamp for X-axis if period is available
       const timestamp = period ? new Date(period).toLocaleString() : `${index * 10}s`;
@@ -107,10 +108,14 @@ export const Dashboard: React.FC<DashboardProps> = ({ report, onBack }) => {
   const testDuration = useMemo(() => {
     if (report.intermediate.length < 2) return '0s';
     
-    const firstPeriod = Number(report.intermediate[0].period);
-    const lastPeriod = Number(report.intermediate[report.intermediate.length - 1].period);
+    const firstPeriod = typeof report.intermediate[0].period === 'string' 
+      ? parseInt(report.intermediate[0].period) 
+      : report.intermediate[0].period;
+    const lastPeriod = typeof report.intermediate[report.intermediate.length - 1].period === 'string' 
+      ? parseInt(report.intermediate[report.intermediate.length - 1].period) 
+      : report.intermediate[report.intermediate.length - 1].period;
       
-    const diffMs = (lastPeriod || 0) - (firstPeriod || 0);
+    const diffMs = lastPeriod - firstPeriod;
     const seconds = Math.floor(diffMs / 1000);
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
@@ -152,7 +157,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ report, onBack }) => {
             </button>
             <div>
               <h1 className="text-2xl font-bold text-zinc-900">Performance Report</h1>
-              <p className="text-zinc-500 text-sm">Detailed analysis of test execution</p>
+              <p className="text-zinc-500 text-sm">Detailed analysis by <span className="font-semibold text-indigo-600">Manjit</span></p>
             </div>
           </div>
           
@@ -179,8 +184,6 @@ export const Dashboard: React.FC<DashboardProps> = ({ report, onBack }) => {
               <Clock size={16} />
               <span>Duration: {testDuration}</span>
             </div>
-
-            <SmartAnalysis report={report} />
           </div>
         </header>
 

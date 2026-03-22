@@ -63,7 +63,7 @@ export const JsonInput: React.FC<JsonInputProps> = ({ onReportLoaded }) => {
     >
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold tracking-tight text-zinc-900 mb-2">Artillery Report Viewer</h1>
-        <p className="text-zinc-500">Upload or paste your Artillery JSON report to visualize performance metrics.</p>
+        <p className="text-zinc-500">Created by <span className="font-semibold text-indigo-600">Manjit</span>. Upload or paste your Artillery JSON report to visualize performance metrics.</p>
       </div>
 
       <div

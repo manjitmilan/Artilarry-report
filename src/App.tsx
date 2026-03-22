@@ -87,7 +87,7 @@ export default function App() {
         </div>
 
         <footer className="py-8 text-center text-zinc-400 text-xs font-medium uppercase tracking-widest bg-white border-t border-zinc-100 shrink-0">
-          Artillery Performance Analyzer &copy; {new Date().getFullYear()}
+          Artillery Performance Analyzer &copy; {new Date().getFullYear()} &bull; Created by Manjit
         </footer>
       </main>
     </div>
